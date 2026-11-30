@@ -5,7 +5,7 @@
 I help South African businesses put AI to work: automating lead follow-up, customer replies and bookings so owners can focus on the work that pays.
 
 ### 🔧 What I build
-- **AI employees** on GoHighLevel that answer enquiries, qualify leads and book appointments 24/7
+- **AI employees** that answer enquiries, qualify leads and book appointments 24/7
 - **Marketing automation**: CRM pipelines, follow-up sequences and campaign workflows
 - **E-commerce builds** on Shopify for growing African brands
 - **Content & video**: sound engineering and video direction for brands and artists
