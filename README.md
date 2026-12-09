@@ -13,14 +13,14 @@ I run my own work on a family of AI agents, each named for the job it does:
 
 | Agent | Job |
 |---|---|
-| **Lusana Chase** | Outreach and follow-ups (public, linked above) |
+| **Lusana Chase** | Outreach and follow-ups ([lusana-chase](https://github.com/mvinjelwankosana-ai/lusana-chase)) |
 | **Lusana Dawn** | Weekday morning brief from my inbox and calendar |
 | **Lusana Hire** | Screens job listings and prepares applications for my approval |
 | **Lusana Ledger** | Invoices and deposit reminders |
 | **Lusana Booker** | Gig outreach for live music bookings |
-| **Lusana Cut** | Video editing and checks in DaVinci Resolve via Lua scripts |
+| **Lusana Cut** | Video editing and checks in DaVinci Resolve via Lua scripts ([studio44-resolve-agent](https://github.com/mvinjelwankosana-ai/studio44-resolve-agent)) |
 | **Lusana Tidy** | Keeps my files organised |
-| **Lusana List** | Builds checklists and intake forms |
+| **Lusana Ask** | Live answer sheets and intake forms with per-question save ([lusana-ask](https://github.com/mvinjelwankosana-ai/lusana-ask)) |
 
 ### 🔧 What I build
 - **AI employees** that answer enquiries, qualify leads and book appointments 24/7 (GoHighLevel)
