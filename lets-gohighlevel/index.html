@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I build with GoHighLevel</title>
+<meta name="claude:search" content="A clean whiteboard-style map for a screen-shared introduction to GoHighLevel, in three columns: client acquisition, service delivery and AI agents. Each row is a short bold label beside one screenshot or simple picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--blue:#3b82f6;--line:#e6e6e9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+.wrap{max-width:1480px;margin:0 auto;padding:44px 40px 56px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+h2{display:flex;justify-content:center;align-items:center;gap:10px;font-size:24px;font-weight:800;margin:0 0 34px}
+h2 b{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--blue);color:#fff;font-size:15px;border-radius:5px}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px;align-items:center;margin-bottom:34px}
+.lab{text-align:right;font-weight:700;font-size:15px;line-height:1.3}
+.tag{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:#6b7280;border:1px solid #d1d5db;border-radius:4px;padding:1px 6px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;box-shadow:0 4px 14px rgba(0,0,0,.07);border-radius:4px;overflow:hidden}
+.shot img,.shot svg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#000}
+dialog img{display:block;max-width:96vw;max-height:88vh}
+dialog button{width:100%;min-height:44px;font:700 16px Inter,sans-serif;background:#111;color:#fff;border:0;cursor:pointer}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+@media(max-width:1000px){.map{grid-template-columns:1fr}.wrap{padding:28px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="map" id="map"></main></div>
+<dialog id="dlg"><img id="big" alt=""><button id="x" type="button">Close</button></dialog>
+<script>
+{
+const card=(icon,t)=>'<svg viewBox="0 0 320 180" role="img" aria-label="'+t+'"><rect width="320" height="180" fill="#f6f7f9"/><rect x="0" y="0" width="320" height="22" fill="#fff"/><circle cx="12" cy="11" r="3.5" fill="#e5e7eb"/><circle cx="24" cy="11" r="3.5" fill="#e5e7eb"/><circle cx="36" cy="11" r="3.5" fill="#e5e7eb"/>'+icon+'</svg>';
+const ic={
+ mail:'<rect x="110" y="52" width="100" height="70" rx="6" fill="#fff" stroke="#3b82f6" stroke-width="4"/><path d="M112 56 L160 94 L208 56" fill="none" stroke="#3b82f6" stroke-width="4"/><rect x="40" y="140" width="90" height="8" rx="4" fill="#e5e7eb"/><rect x="140" y="140" width="140" height="8" rx="4" fill="#e5e7eb"/>',
+ pin:'<rect x="40" y="38" width="240" height="96" rx="6" fill="#e8f0e3"/><path d="M40 100 Q120 70 180 110 T280 90" fill="none" stroke="#fff" stroke-width="8"/><path d="M160 46c-15 0-26 11-26 25 0 19 26 45 26 45s26-26 26-45c0-14-11-25-26-25z" fill="#ea4335"/><circle cx="160" cy="71" r="9" fill="#fff"/><rect x="40" y="146" width="120" height="8" rx="4" fill="#e5e7eb"/><text x="250" y="153" font-size="11" font-family="Inter,sans-serif" fill="#f59e0b">★★★★★</text>',
+ call:'<circle cx="160" cy="88" r="44" fill="#fff" stroke="#3b82f6" stroke-width="4"/><path d="M143 70c3-3 8-3 10 1l5 9c2 3 1 7-2 9l-4 3c4 8 10 14 18 18l3-4c2-3 6-4 9-2l9 5c4 2 4 7 1 10l-5 5c-5 4-13 4-22-1-14-8-25-19-32-33-5-9-4-16 0-20z" fill="#3b82f6"/><path d="M216 70q10 18 0 36M228 62q16 26 0 52" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>',
+ vsl:'<rect x="70" y="34" width="180" height="100" rx="6" fill="#111827"/><circle cx="160" cy="84" r="20" fill="#fff"/><path d="M153 73 L172 84 L153 95z" fill="#111827"/><rect x="70" y="144" width="180" height="16" rx="4" fill="#3b82f6"/><text x="160" y="156" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter,sans-serif" fill="#fff">BOOK A CALL</text>',
+ pre:'<rect x="40" y="34" width="130" height="74" rx="5" fill="#111827"/><path d="M98 59 L118 71 L98 83z" fill="#fff"/><rect x="40" y="120" width="130" height="8" rx="4" fill="#e5e7eb"/><rect x="40" y="136" width="100" height="8" rx="4" fill="#e5e7eb"/><g fill="#3b82f6"><circle cx="196" cy="44" r="6"/><circle cx="196" cy="72" r="6"/><circle cx="196" cy="100" r="6"/></g><g fill="#e5e7eb"><rect x="210" y="40" width="70" height="8" rx="4"/><rect x="210" y="68" width="60" height="8" rx="4"/><rect x="210" y="96" width="66" height="8" rx="4"/></g><rect x="186" y="124" width="94" height="22" rx="4" fill="#fff" stroke="#3b82f6" stroke-width="2"/><text x="233" y="139" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter,sans-serif" fill="#3b82f6">Call confirmed</text>'
+};
+const B=[
+ {t:'Client Acquisition',r:[
+  {l:'VSL Funnel (Paid Ads / Content)',svg:'vsl'},
+  {l:'Pre-Call Page',svg:'pre'},
+  {l:'Lead Capture Form',img:'10'},
+  {l:'Email Outreach',svg:'mail'},
+  {l:'Google Business Profile and Reviews',svg:'pin'}]},
+ {t:'Service Delivery',r:[
+  {l:'Client Sales Pipeline',img:'02'},
+  {l:'Lead Follow-up Automations',img:'03'},
+  {l:'Online Booking Calendars',img:'06'},
+  {l:'Sales Funnel',img:'11'}]},
+ {t:'AI Agents',r:[
+  {l:'AI Chat Agent',img:'08'},
+  {l:'AI Caller',svg:'call'},
+  {l:'Missed-Call Text-Back',img:'05'}]}
+];
+const vis=r=>r.img?'<button class="shot" type="button" data-k="'+r.img+'"><img src="ann/'+r.img+'.jpg" alt="'+r.l+'"></button>':'<div class="shot" style="cursor:default">'+card(ic[r.svg],r.l)+'</div>';
+document.getElementById('map').innerHTML=B.map((b,i)=>'<section><h2><b>'+(i+1)+'</b>'+b.t+'</h2>'+b.r.map(r=>'<div class="row"><div class="lab">'+r.l+(r.p?'<br><span class="tag">Planned</span>':'')+'</div>'+vis(r)+'</div>').join('')+'</section>').join('');
+const dlg=document.getElementById('dlg'),big=document.getElementById('big');
+document.addEventListener('click',e=>{const b=e.target.closest('button.shot');if(!b)return;big.src='ann/'+b.dataset.k+'.jpg';big.alt=b.querySelector('img').alt;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+document.getElementById('x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
