@@ -28,12 +28,13 @@ I run my own work on a family of AI agents, each named for the job it does:
 |---|---|
 | **Lusana Chase** | Outreach and follow-ups ([lusana-chase](https://github.com/mvinjelwankosana-ai/lusana-chase)) |
 | **Lusana Dawn** | Weekday morning brief from my inbox and calendar |
-| **Lusana Hire** | Screens job listings and prepares applications for my approval |
-| **Lusana Ledger** | Invoices and deposit reminders |
-| **Lusana Booker** | Gig outreach for live music bookings |
+| **Lusana Hire** | Screens job listings and prepares applications for my approval ([lusana-hire](https://github.com/mvinjelwankosana-ai/lusana-hire)) |
+| **Lusana Ledger** | Invoices and deposit reminders ([lusana-ledger](https://github.com/mvinjelwankosana-ai/lusana-ledger)) |
+| **Lusana Booker** | Gig outreach for live music bookings ([lusana-booker](https://github.com/mvinjelwankosana-ai/lusana-booker)) |
 | **Lusana Cut** | Video editing and checks in DaVinci Resolve via Lua scripts ([studio44-resolve-agent](https://github.com/mvinjelwankosana-ai/studio44-resolve-agent)) |
-| **Lusana Tidy** | Keeps my files organised |
+| **Lusana Tidy** | Keeps my files organised ([lusana-tidy](https://github.com/mvinjelwankosana-ai/lusana-tidy)) |
 | **Lusana Ask** | Live answer sheets and intake forms with per-question save ([lusana-ask](https://github.com/mvinjelwankosana-ai/lusana-ask)) |
+| **Let's GoHighLevel Agent** | Builds a full GoHighLevel system for a client, block by block ([lets-gohighlevel-agent](https://github.com/mvinjelwankosana-ai/lets-gohighlevel-agent)) |
 
 ### 🔧 What I build
 - **AI employees** that answer enquiries, qualify leads and book appointments 24/7 (GoHighLevel)
